@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://eyq7flc2qnw7"]
+
+[ext_resource type="PackedScene" uid="uid://dltml7ycr2tbt" path="res://redot_jam_template/menus/main_menu/main_menu.tscn" id="1_lacbl"]
+[ext_resource type="PackedScene" uid="uid://clxruxu385h15" path="res://redot_jam_template/menus/options_menu/options_menu.tscn" id="2_qsta4"]
+
+[node name="MenuContainer" type="CanvasLayer"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 8
+
+[node name="GameNameLabel" type="Label" parent="VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Put Game Title Here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/MarginContainer"]
+layout_mode = 2
+tab_alignment = 1
+current_tab = 0
+
+[node name="Main" type="CenterContainer" parent="VBoxContainer/MarginContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Main" parent="VBoxContainer/MarginContainer/TabContainer/Main" instance=ExtResource("1_lacbl")]
+layout_mode = 2
+
+[node name="Options" type="CenterContainer" parent="VBoxContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="OptionsMenu" parent="VBoxContainer/MarginContainer/TabContainer/Options" instance=ExtResource("2_qsta4")]
+layout_mode = 2
+
+[node name="Controls" type="CenterContainer" parent="VBoxContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Credits" type="CenterContainer" parent="VBoxContainer/MarginContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
